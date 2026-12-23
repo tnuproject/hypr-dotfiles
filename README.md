@@ -1,5 +1,7 @@
 # hypr-dotfiles
 
+![Hyprland on FreeTNU with these dotfiles](docs/freetnu.png)
+
 Hyprland dotfiles for [FreeTNU](https://github.com/tnuproject/freetnu), with an
 installer that also works on Arch and Fedora.
 
