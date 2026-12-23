@@ -1,0 +1,25 @@
+#!/bin/sh
+# wallpaper [next | FILE]: the wallpaper, with swww or swaybg
+dir=$HOME/.config/hypr
+state=${XDG_STATE_HOME:-$HOME/.local/state}/hypr-dotfiles-wallpaper
+cur=$(cat "$state" 2>/dev/null); [ -f "$cur" ] || cur=$dir/wallppr.png
+case ${1:-} in
+    '') ;;
+    next)
+        n= first=
+        for f in "$dir"/wallppr.png "$dir"/wallpapers/*; do
+            [ -n "$first" ] || first=$f
+            [ "$n" = take ] && { n=$f; break; }
+            [ "$f" = "$cur" ] && n=take
+        done
+        case $n in ''|take) cur=$first ;; *) cur=$n ;; esac ;;
+    *) cur=$1 ;;
+esac
+mkdir -p "$(dirname "$state")"; echo "$cur" > "$state"
+if command -v swww-daemon >/dev/null; then
+    pgrep -x swww-daemon >/dev/null || { swww-daemon & }
+    for i in 1 2 3 4 5 6 7 8 9 10; do swww query >/dev/null 2>&1 && break; sleep 0.3; done
+    swww img "$cur" --transition-type any --transition-fps 60
+elif command -v swaybg >/dev/null; then
+    pkill -x swaybg; exec swaybg -m fill -i "$cur"
+fi

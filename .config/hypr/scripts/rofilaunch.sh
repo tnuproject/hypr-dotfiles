@@ -50,10 +50,10 @@ custom_menu() {
             thunar
             ;;
         "")
-            wlogout
+            ~/.config/hypr/scripts/power
             ;;
         "")
-            alacritty
+            kitty
             ;;
         "")
             xdg-open https://about:blank
@@ -69,34 +69,24 @@ custom_menu() {
 
 system_menu() {
     # Menu options displayed in rofi
-    options="X Clear Cache\nX Clear Clipboard\n Session Options\n Update Rice\n Update System"
+    options="X Clear Clipboard\n Session Options\n Update Rice\n Update System"
 
     # Prompt user to choose an option
-    chosen=$(echo -e "$options" | rofi -config ~/.config/rofi/sysmenu.rasi -dmenu -p "Select an option:")
+    chosen=$(echo -e "$options" | rofi -config ~/.config/rofi/submenu.rasi -dmenu -p "Select an option:")
 
     # Execute the corresponding command based on the selected option
     case $chosen in
-        "X Clear Cache")
-            yay -Scc --no-confirm
-         	find ~/.cache -mindepth 1 -maxdepth 1 \
-         	  ! -name "spotify" \
-         	  ! -name "cliphist" \
-         	  ! -name "yay" \
-         	  ! -name "Hyprland Polkit Agent" \
-         	  ! -name "spotube" \
-         	  ! -name "oss.krtirtho.spotube" \
-         	  -exec rm -rf {} +;;
         "X Clear Clipboard")
-            rm -rf ~/.cache/cliphist
+            command -v cliphist >/dev/null && cliphist wipe
             ;;
         " Session Options")
-            wlogout
+            ~/.config/hypr/scripts/power
             ;;
         " Update System")
-            alacritty -e ~/.scripts/update
+            kitty -e ~/.config/hypr/scripts/update system
             ;;
-        " Update System")
-                    alacritty -e ~/.scripts/updaterice
+        " Update Rice")
+            kitty -e ~/.config/hypr/scripts/update rice
                     ;;
         *)
             echo "No option selected"

@@ -1,0 +1,11 @@
+#!/bin/sh
+# the session menu: wlogout, or the same choices in rofi
+command -v wlogout >/dev/null && { pkill -x wlogout || exec wlogout; exit; }
+if command -v systemctl >/dev/null; then off="systemctl poweroff"; again="systemctl reboot"
+else off="loginctl poweroff"; again="loginctl reboot"; command -v loginctl >/dev/null || { off="sudo -n poweroff"; again="sudo -n reboot"; }; fi
+case $(printf 'Lock\nLog out\nRestart\nShut down\n' | rofi -dmenu -i -p Session -theme "$HOME/.config/rofi/launcher.rasi") in
+    Lock) command -v hyprlock >/dev/null && exec hyprlock; exec swaylock -c 11111b ;;
+    "Log out") hyprctl dispatch exit ;;
+    Restart) $again ;;
+    "Shut down") $off ;;
+esac

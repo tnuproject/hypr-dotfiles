@@ -1,0 +1,11 @@
+#!/bin/sh
+# update system | rice
+case ${1:-system} in
+    rice) sh "${HYPR_DOTFILES:-$HOME/.local/share/hypr-dotfiles}/install.sh" --update ;;
+    *) if command -v tnu-update >/dev/null; then sudo tnu-update apply; sudo tpkg update && sudo tpkg upgrade
+       elif command -v pacman >/dev/null; then sudo pacman -Syu
+       elif command -v dnf >/dev/null; then sudo dnf upgrade
+       elif command -v apt-get >/dev/null; then sudo apt-get update && sudo apt-get upgrade
+       elif command -v apk >/dev/null; then sudo apk upgrade -U; fi ;;
+esac
+printf '\nPress Return to close. '; read -r _

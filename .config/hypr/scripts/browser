@@ -1,0 +1,6 @@
+#!/bin/sh
+# the first browser that is installed
+for b in zen-browser firefox librewolf chromium brave vivaldi; do
+    command -v "$b" >/dev/null && exec "$b" "$@"
+done
+exec xdg-open "${1:-about:blank}"
