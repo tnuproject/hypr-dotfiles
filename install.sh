@@ -112,8 +112,11 @@ for p in $PARTS; do
     [ -d "$SRC/.config/$p" ] || continue
     # the first time only: later, what is there is ours
     if [ -e "$CONF/$p" ] && [ ! -e "$BACKUP/.installed/$p" ]; then rm -rf "${BACKUP:?}/$p"; mv "$CONF/$p" "$BACKUP/$p"; echo "   your $p is now $BACKUP/$p"; fi
+    # ready next to it, then swapped: a running Hyprland writes a default
+    # hyprland.conf the moment it finds none, so copy over that as well
+    rm -rf "${CONF:?}/.$p.new"; cp -R "$SRC/.config/$p" "$CONF/.$p.new"
     rm -rf "${CONF:?}/$p"
-    cp -R "$SRC/.config/$p" "$CONF/$p"
+    mkdir -p "$CONF/$p"; cp -R "$CONF/.$p.new/." "$CONF/$p/"; rm -rf "${CONF:?}/.$p.new"
     : > "$BACKUP/.installed/$p"
 done
 chmod +x "$CONF"/hypr/scripts/* "$CONF"/eww/scripts/* 2>/dev/null || true
